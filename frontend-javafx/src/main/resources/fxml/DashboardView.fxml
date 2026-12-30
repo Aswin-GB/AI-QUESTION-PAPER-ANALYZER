@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.paperiq.ui.controller.DashboardViewController">
+    <children>
+        <VBox spacing="20" AnchorPane.topAnchor="18" AnchorPane.rightAnchor="18" AnchorPane.bottomAnchor="18" AnchorPane.leftAnchor="18">
+            <padding>
+                <Insets top="8" right="8" bottom="8" left="8"/>
+            </padding>
+            <Label text="Dashboard" styleClass="page-title"/>
+            <HBox spacing="18">
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Total Papers" styleClass="stat-label"/>
+                    <Label fx:id="totalPapersLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Total Questions" styleClass="stat-label"/>
+                    <Label fx:id="totalQuestionsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Easy" styleClass="stat-label"/>
+                    <Label fx:id="easyLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Medium" styleClass="stat-label"/>
+                    <Label fx:id="mediumLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Hard" styleClass="stat-label"/>
+                    <Label fx:id="hardLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="24">
+                <PieChart fx:id="difficultyChart" title="Difficulty Distribution" prefHeight="270" prefWidth="360" HBox.hgrow="ALWAYS"/>
+                <BarChart fx:id="comparisonChart" title="Difficulty Comparison" prefHeight="270" prefWidth="520" HBox.hgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis label="Difficulty"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Questions"/>
+                    </yAxis>
+                </BarChart>
+            </HBox>
+
+            <VBox styleClass="history-panel" prefHeight="220">
+                <Label text="Recent Analysis History" styleClass="section-title"/>
+                <ListView fx:id="recentHistoryList" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>

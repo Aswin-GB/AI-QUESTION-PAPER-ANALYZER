@@ -75,6 +75,16 @@ class AnalysisApiIntegrationTest {
     }
 
     @Test
+    void allowsUploadFromLoopbackFrontendOrigin() throws Exception {
+        mvc.perform(multipart("/api/extract")
+                        .file(new MockMultipartFile("file", "paper.txt", "text/plain", "1. Define an algorithm.".getBytes()))
+                        .header("Origin", "http://127.0.0.1:5173"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://127.0.0.1:5173"))
+                .andExpect(jsonPath("$.questions[0]").value("Define an algorithm."));
+    }
+
+    @Test
     void rejectsQuestionlessPaper() throws Exception {
         mvc.perform(post("/api/analyses").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"paperName\":\"Empty\",\"subject\":\"\",\"questions\":[]}"))

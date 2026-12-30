@@ -7,8 +7,7 @@ PaperIQ is a full-stack academic assessment dashboard. Upload a question paper, 
 ## Architecture
 
 ```text
-React + Vite (src/)
-       │ JSON / multipart HTTP
+
        ▼
 Spring Boot REST API (backend/src/main/java/com/paperiq/)
   ├─ document extraction: PDFBox, Apache POI, optional Tesseract OCR
@@ -57,7 +56,7 @@ mvn spring-boot:run
 
 The API starts at `http://localhost:8080`. The default H2 database is stored under `./data/`. The H2 console is available at `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:file:./data/paperiq`, username `sa`, blank password). Do not expose the H2 console on a public deployment.
 
-**Terminal 2 — frontend**
+**Terminal 2 — frontend (React web app)**
 
 ```powershell
 npm install
@@ -65,6 +64,15 @@ npm run dev
 ```
 
 Open `http://localhost:5173`. Vite proxies `/api` requests to the backend.
+
+**Optional: desktop frontend (JavaFX)**
+
+```powershell
+cd frontend-javafx
+mvn javafx:run
+```
+
+This JavaFX application connects to the same Spring Boot backend on `http://localhost:8080` and exposes a desktop dashboard, navigation shell, and REST-connected service layer while preserving the existing backend rules and analysis logic.
 
 To create a production frontend bundle, run `npm run build`; generated files are written to `dist/`. Run backend tests with `mvn test`.
 

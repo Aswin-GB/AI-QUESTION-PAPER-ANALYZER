@@ -24,9 +24,14 @@ const fmt = (date) => date ? new Date(date).toLocaleDateString(undefined, { mont
 const pretty = (value) => value ? value[0] + value.slice(1).toLowerCase() : '—'
 
 async function request(path, options = {}) {
-  const response = await fetch(`${API}${path}`, options)
+  let response
+  try {
+    response = await fetch(`${API}${path}`, options)
+  } catch {
+    throw new Error('Cannot connect to PaperIQ. Make sure the Spring Boot backend is running.')
+  }
   if (!response.ok) {
-    let message = 'Something went wrong. Please try again.'
+    let message = `Request failed (HTTP ${response.status}). Please try again.`
     try { message = (await response.json()).message || message } catch { /* use the readable fallback */ }
     throw new Error(message)
   }
